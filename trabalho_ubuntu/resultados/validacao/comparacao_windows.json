@@ -1,0 +1,68 @@
+{
+  "video_1": {
+    "scans_ubuntu": 997,
+    "scans_windows": 997,
+    "scans_comuns": 997,
+    "mesmas_contagens": 975,
+    "divergencias_por_classe": {
+      "muros": 0,
+      "edificios": 1,
+      "carros": 21,
+      "outros": 22
+    }
+  },
+  "video_2": {
+    "scans_ubuntu": 997,
+    "scans_windows": 997,
+    "scans_comuns": 997,
+    "mesmas_contagens": 970,
+    "divergencias_por_classe": {
+      "muros": 0,
+      "edificios": 1,
+      "carros": 26,
+      "outros": 27
+    }
+  },
+  "scan_41310": {
+    "indice_global": 41310,
+    "header_ns": 1796049638267639712,
+    "bag_ns": 1796049638268026220,
+    "contagens": {
+      "muros": 1,
+      "edificios": 0,
+      "carros": 2,
+      "outros": 5
+    },
+    "carros_comprimento_largura_distancia_m": [
+      [
+        2.98,
+        1.49,
+        13.52
+      ],
+      [
+        4.96,
+        0.92,
+        8.04
+      ]
+    ],
+    "esperado_carros": [
+      [
+        2.98,
+        1.49,
+        13.52
+      ],
+      [
+        4.96,
+        0.92,
+        8.04
+      ]
+    ],
+    "esperado_contagens": {
+      "muros": 1,
+      "edificios": 0,
+      "carros": 2,
+      "outros": 5
+    },
+    "coincide": true
+  }
+}

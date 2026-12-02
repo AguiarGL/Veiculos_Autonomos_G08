@@ -1,0 +1,6 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-ubuntu'
+[INFO] [1796134589.828994250] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796134589.829105094] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[INFO] [1796134589.857639215] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796134602.969374208] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+The X11 connection broke (error 1). Did the X11 server die?

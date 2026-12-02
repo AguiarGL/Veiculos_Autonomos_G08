@@ -1,0 +1,47 @@
+{
+  "configById": {
+    "3D!lidar": {
+      "cameraState": {
+        "perspective": false,
+        "distance": 45,
+        "phi": 0.1,
+        "thetaOffset": 90,
+        "targetOffset": [0, 0, 0],
+        "target": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "fovy": 45,
+        "near": 0.1,
+        "far": 200
+      },
+      "followMode": "follow-pose",
+      "followTf": "base_link",
+      "scene": {"transforms": {"showLabel": true, "axisScale": 0.6}},
+      "topics": {
+        "/lidar_percecao/marcadores": {"visible": true},
+        "/lidar_percecao/perfil": {"visible": true},
+        "/lidar_percecao/grelha": {"visible": false}
+      },
+      "layers": {}
+    },
+    "RawMessages!deteccoes": {"topicPath": "/lidar_percecao/resultados"},
+    "Plot!tracks": {
+      "title": "Distância e velocidade aparentes · ID 1",
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "paths": [
+        {"value": "/lidar_percecao/resultados.tracks[:]{id==1}.distancia_m", "enabled": true, "label": "Distância (m)", "timestampMethod": "receiveTime", "showLine": false},
+        {"value": "/lidar_percecao/resultados.tracks[:]{id==1}.velocidade_relativa_m_s", "enabled": true, "label": "Velocidade aparente (m/s)", "timestampMethod": "receiveTime", "showLine": false}
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "linkedGlobalVariables": [],
+  "playbackConfig": {"speed": 0.5},
+  "layout": {
+    "direction": "row",
+    "first": "3D!lidar",
+    "second": {"direction": "column", "first": "RawMessages!deteccoes", "second": "Plot!tracks"},
+    "splitPercentage": 66
+  }
+}

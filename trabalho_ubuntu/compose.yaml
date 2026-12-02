@@ -1,0 +1,101 @@
+name: g08-lidar
+x-comum: &comum
+  image: va/g08-lidar-percecao:local
+  build:
+    context: .
+    args:
+      BASE_IMAGE: ${BASE_IMAGE:-va/lidar-esquerdo:latest}
+  network_mode: host
+  ipc: host
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  stop_signal: SIGINT
+  environment: &ambiente
+    ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-87}
+    RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    ROS_AUTOMATIC_DISCOVERY_RANGE: ${ROS_AUTOMATIC_DISCOVERY_RANGE:-LOCALHOST}
+    HOME: /tmp
+  volumes:
+    - ./config:/config:ro
+    - ./ros2_ws/src/lidar_percecao/config/percecao.yaml:/projeto-config/percecao.yaml:ro
+
+x-dados: &dados
+  - type: bind
+    source: ${BAG_DIR:-${HOME}/veiculos_autonomos/lidar_esquerdo/data/lidar_esquerdo_20261130_142649}
+    target: /bag
+    read_only: true
+    bind:
+      create_host_path: false
+  - ./resultados:/resultados
+  - ./ros2_ws/src/lidar_percecao/config/percecao.yaml:/projeto-config/percecao.yaml:ro
+
+services:
+  percecao:
+    <<: *comum
+    command: ["ros2", "launch", "lidar_percecao", "percecao.launch.py", "config:=/projeto-config/percecao.yaml"]
+  visualizacao:
+    <<: *comum
+    command: ["ros2", "run", "lidar_percecao", "visualizacao", "--ros-args", "--params-file", "/config/visualizacao.yaml"]
+  replay:
+    <<: *comum
+    profiles: [offline]
+    volumes: *dados
+    environment:
+      <<: *ambiente
+      SCAN_TOPIC: ${SCAN_TOPIC:-/left_laser/laserscan}
+      PLAY_RATE: ${PLAY_RATE:-0.5}
+    command: ["bash", "-c", 'exec ros2 bag play /bag --topics "$$SCAN_TOPIC" --rate "$$PLAY_RATE" --delay 1 --disable-keyboard-controls']
+  exportacao:
+    <<: *comum
+    environment:
+      <<: *ambiente
+      ROS_TEST_RATE: ${ROS_TEST_RATE:-0.5}
+      ROS_TEST_UNTIL_NS: ${ROS_TEST_UNTIL_NS:-1796049588710000000}
+    network_mode: none
+    ipc: private
+    profiles: [exportacao]
+    volumes: *dados
+    command: ["python", "/workspace/scripts/processar_offline.py", "--bag", "/bag", "--config", "/projeto-config/percecao.yaml", "--saida", "/resultados"]
+  analise:
+    <<: *comum
+    network_mode: none
+    ipc: private
+    profiles: [exportacao]
+    volumes:
+      - ./resultados:/resultados
+    command: ["python", "/workspace/analysis_results.py", "/resultados"]
+  analise-gravacao:
+    <<: *comum
+    profiles: [gravacao]
+    volumes:
+      - ./resultados:/resultados
+    command: ["ros2", "bag", "record", "-s", "mcap", "-o", "/resultados/percecao_mcap",
+              "/tf_static", "/lidar_percecao/perfil", "/lidar_percecao/resultados",
+              "/lidar_percecao/marcadores", "/lidar_percecao/grelha"]
+  rviz:
+    <<: *comum
+    profiles: [rviz]
+    environment:
+      <<: *ambiente
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/host.xauth
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/tmp/host.xauth:ro
+      - ./config:/config:ro
+    command: ["rviz2", "--fullscreen", "-d", "/config/lidar.rviz"]
+  foxglove:
+    <<: *comum
+    profiles: [foxglove]
+    command: ["ros2", "launch", "foxglove_bridge", "foxglove_bridge_launch.xml", "address:=127.0.0.1", "port:=8765", "remote_access:=false", "capabilities:=['connectionGraph']"]
+  driver:
+    <<: *comum
+    profiles: [aquisicao]
+    command: ["ros2", "run", "lms1xx", "lms1xx", "--ros-args", "--params-file", "/config/lidar.yaml", "-r", "scan:=${SCAN_TOPIC:-/left_laser/laserscan}"]
+  gravador:
+    <<: *comum
+    profiles: [gravacao]
+    volumes:
+      - ${RECORD_DIR:-./resultados}:/gravacoes
+    command: ["ros2", "bag", "record", "-s", "mcap", "-o", "/gravacoes/${RECORD_NAME:-g08_right_laser}", "${SCAN_TOPIC:-/left_laser/laserscan}", "/tf", "/tf_static"]

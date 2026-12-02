@@ -1,0 +1,19 @@
+{
+  "esperados": 220,
+  "recebidos": 220,
+  "publicados": 74,
+  "ignorados_intencionalmente": 146,
+  "perdidos": 0,
+  "perfis": 74,
+  "marcadores": 74,
+  "grelhas": 74,
+  "observacoes_carros": 43,
+  "ids": 13,
+  "tf": {
+    "parent": "base_link",
+    "child": "right_laser"
+  },
+  "timestamps_preservados": true,
+  "ponto_transformado_uma_vez": true,
+  "rotulos_e_trajetorias_verificados": true
+}

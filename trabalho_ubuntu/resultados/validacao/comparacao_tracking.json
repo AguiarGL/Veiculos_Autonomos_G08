@@ -1,0 +1,42 @@
+{
+  "video_1": {
+    "guloso": {
+      "ids": 106,
+      "ids_com_uma_observacao": 49,
+      "observacoes": 844,
+      "lacunas": 83,
+      "duracao_media_id_s": 0.1717806236320755,
+      "p95_passo_associado_m": 0.7118678073421004,
+      "mediana_ms": 0.020297
+    },
+    "hungaro": {
+      "ids": 106,
+      "ids_com_uma_observacao": 49,
+      "observacoes": 844,
+      "lacunas": 83,
+      "duracao_media_id_s": 0.1717806236320755,
+      "p95_passo_associado_m": 0.7118678073421004,
+      "mediana_ms": 0.014887
+    }
+  },
+  "video_2": {
+    "guloso": {
+      "ids": 92,
+      "ids_com_uma_observacao": 19,
+      "observacoes": 1003,
+      "lacunas": 202,
+      "duracao_media_id_s": 0.27962779613043465,
+      "p95_passo_associado_m": 0.6763419539796749,
+      "mediana_ms": 0.021205
+    },
+    "hungaro": {
+      "ids": 92,
+      "ids_com_uma_observacao": 19,
+      "observacoes": 1003,
+      "lacunas": 202,
+      "duracao_media_id_s": 0.27962779613043465,
+      "p95_passo_associado_m": 0.6763419539796749,
+      "mediana_ms": 0.016337
+    }
+  }
+}

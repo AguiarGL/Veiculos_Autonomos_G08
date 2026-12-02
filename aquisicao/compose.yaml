@@ -1,0 +1,63 @@
+x-ros: &ros
+  image: va/lidar-esquerdo:latest
+  build: .
+  network_mode: host
+  ipc: host
+  stop_signal: SIGINT
+  environment:
+    - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+    - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+  volumes:
+    - ${DATA_DIR:-./data}:/data
+    - ./config:/config:ro
+    - ./urdf:/urdf:ro
+
+services:
+  driver:
+    <<: *ros
+    command: >
+      ros2 run lms1xx lms1xx
+      --ros-args --params-file /config/lidar.yaml
+      -r scan:=/left_laser/laserscan
+
+  geometria:
+    <<: *ros
+    command: >
+      ros2 run robot_state_publisher
+      robot_state_publisher
+      /urdf/lidar_esquerdo.urdf
+
+  processamento:
+    <<: *ros
+    command: python3 /ws/processamento.py
+
+  gravador:
+    <<: *ros
+    profiles: [gravar]
+    command: >
+      bash -c 'exec ros2 bag record -s mcap
+      -o /data/lidar_esquerdo_$$(date +%Y%m%d_%H%M%S)
+      /left_laser/laserscan
+      /left_laser/distancia_minima
+      /tf /tf_static'
+
+  rviz:
+    <<: *ros
+    profiles: [rviz]
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_SOFTWARE=true
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./config:/config:ro
+    command: rviz2 -d /config/lidar_esquerdo.rviz
+
+  foxglove:
+    <<: *ros
+    profiles: [foxglove]
+    command: >
+      ros2 launch foxglove_bridge
+      foxglove_bridge_launch.xml port:=8765

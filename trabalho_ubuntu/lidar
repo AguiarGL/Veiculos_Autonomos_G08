@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export HOST_UID=${HOST_UID:-$(id -u)} HOST_GID=${HOST_GID:-$(id -g)}
+comando=${1:-ajuda}
+if (( $# )); then shift; fi
+
+case "$comando" in
+    construir) docker compose build percecao ;;
+    iniciar) docker compose up -d --no-build percecao visualizacao ;;
+    replay)
+        if (( $# )); then
+            docker compose run --rm --no-deps replay bash -c \
+                'exec ros2 bag play /bag --topics "$SCAN_TOPIC" --rate "$PLAY_RATE" --delay 1 --disable-keyboard-controls "$@"' -- "$@"
+        else
+            docker compose run --rm --no-deps replay
+        fi ;;
+    rviz) docker compose run --rm --no-deps rviz "$@" ;;
+    foxglove) docker compose up -d --no-build foxglove ;;
+    exportar)
+        docker compose run --rm --no-deps exportacao python /workspace/scripts/processar_offline.py \
+            --bag /bag --config /projeto-config/percecao.yaml --saida /resultados "$@" ;;
+    video) docker compose run --rm --no-deps analise python /workspace/scripts/visualizar_offline.py "$@" ;;
+    graficos) docker compose run --rm --no-deps analise python /workspace/analysis_results.py "${1:-/resultados}" ;;
+    inspecionar)
+        docker compose run --rm --no-deps exportacao python /workspace/scripts/inspecionar_bag.py /bag "$@" ;;
+    testar)
+        docker compose run --rm --no-deps analise python -m unittest discover -s /workspace/tests -p test_core.py -v ;;
+    testar-ros)
+        docker compose run --rm --no-deps exportacao bash /workspace/scripts/testar_ros.sh /bag "$@" ;;
+    gravar-processado)
+        docker compose run --rm --no-deps analise-gravacao ros2 bag record -s mcap \
+            -o "/resultados/${1:-percecao_mcap}" /tf_static /lidar_percecao/perfil \
+            /lidar_percecao/resultados /lidar_percecao/marcadores /lidar_percecao/grelha ;;
+    parar) docker compose --profile '*' down ;;
+    ajuda)
+        cat <<'AJUDA'
+./lidar construir | iniciar | replay [opções rosbag2] | rviz | foxglove | parar
+./lidar exportar [--intervalo video_1|video_2|todos] [--passo N]
+./lidar video /resultados[/video_1] [--velocidade 0.5] [--resolucao 1200x900]
+./lidar graficos [/resultados] | inspecionar | testar | testar-ros [/resultados/nome]
+./lidar gravar-processado [nome]
+AJUDA
+        ;;
+    *) echo "Comando desconhecido: $comando" >&2; exit 2 ;;
+esac

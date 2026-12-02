@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot name="atlascar2_lidar_esquerdo">
+
+  <link name="base_link"/>
+
+  <link name="left_laser"/>
+
+  <joint name="base_link_to_left_laser" type="fixed">
+
+    <parent link="base_link"/>
+    <child link="left_laser"/>
+
+    <origin xyz="1.8575 0.76 0.37"
+            rpy="0 0 0.7854"/>
+
+  </joint>
+
+</robot>

@@ -1,0 +1,10 @@
+{
+  "handshake": "HTTP/1.1 101 Switching Protocols",
+  "protocolo": "foxglove.sdk.v1",
+  "topicos": [
+    "/lidar_percecao/marcadores",
+    "/lidar_percecao/perfil",
+    "/lidar_percecao/resultados",
+    "/tf_static"
+  ]
+}

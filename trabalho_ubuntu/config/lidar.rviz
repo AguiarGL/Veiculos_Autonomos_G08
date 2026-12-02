@@ -1,0 +1,62 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: base_link
+    Background Color: 245; 245; 245
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grelha
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 50
+      Color: 170; 180; 192
+      Alpha: 0.35
+    - Class: rviz_default_plugins/TF
+      Name: Referenciais
+      Enabled: true
+      Frame Timeout: 60
+      Show Names: true
+      Marker Scale: 0.6
+    - Class: rviz_default_plugins/LaserScan
+      Name: Perfil polar (direito)
+      Enabled: true
+      Topic:
+        Value: /lidar_percecao/perfil
+        Reliability Policy: Best Effort
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 185; 185; 185
+      Alpha: 0.4
+    - Class: rviz_default_plugins/Map
+      Name: Espaço livre observado
+      Enabled: false
+      Topic:
+        Value: /lidar_percecao/grelha
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Percecao
+      Enabled: true
+      Topic:
+        Value: /lidar_percecao/marcadores
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 18
+      Target Frame: base_link
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1260
+  Height: 870
+  X: 0
+  Y: 0
+  Hide Left Dock: false
+  Hide Right Dock: false

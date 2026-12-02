@@ -1,0 +1,55 @@
+{
+  "contagens": {
+    "/tf_static": 1,
+    "/left_laser/distancia_minima": 68114,
+    "/left_laser/laserscan": 68114,
+    "/tf": 0
+  },
+  "duracao_ns": 1365983029464,
+  "primeiro_registo_scan_ns": 1796048810106602173,
+  "ultimo_registo_scan_ns": 1796050176088430732,
+  "media_hz": 49.86376974139265,
+  "mediana_intervalo_header_ms": 20.053487,
+  "headers_repetidos": 0,
+  "headers_atras": 0,
+  "maior_intervalo_header_ms": 55.208463,
+  "maior_diferenca_header_registo_ms": 3.452728,
+  "configuracoes_scan": [
+    {
+      "frame": "left_laser",
+      "raios": 541,
+      "intensidades": 541,
+      "angulo_inicial_deg": -135.00000034162267,
+      "angulo_final_deg": 135.00000034162267,
+      "campo_deg": 270.00000068324533,
+      "resolucao_deg": 0.4999999961268166,
+      "range_max_m": 20.0,
+      "scan_time_s": 0.019999999552965164
+    }
+  ],
+  "primeiro_scan": {
+    "registro_ns": 1796048810106602173,
+    "header_ns": 1796048810106335439,
+    "range_min_m": 0.009999999776482582,
+    "time_increment_s": 2.7777778086601757e-05
+  },
+  "tf_static": [
+    {
+      "parent": "base_link",
+      "child": "left_laser",
+      "xyz_m": [
+        1.8575,
+        0.76,
+        0.37
+      ],
+      "quat_xyzw": [
+        0.0,
+        0.0,
+        0.38268428076468186,
+        0.9238791810922129
+      ],
+      "yaw_deg": 45.00010522957486
+    }
+  ],
+  "primeiro_header_utc": "2026-11-30T14:26:50.106335+00:00"
+}

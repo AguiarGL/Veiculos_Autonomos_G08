@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /tmp/.ros/log/2026-12-01-14-16-29-765138-7d5cdc245d95-25
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [foxglove_bridge-1]: process started with pid [105]
+[foxglove_bridge-1] [INFO] [1796134589.913363650] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.3@)
+[foxglove_bridge-1] [2026-12-01T14:16:29Z INFO  foxglove::websocket::server] Started server on 127.0.0.1:8765
+[foxglove_bridge-1] [INFO] [1796134589.914404972] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-1] [INFO] [1796134589.914760689] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-1] [INFO] [1796134589.914936391] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-1] [INFO] [1796134590.415504684] [foxglove_bridge]: Advertising new channel 4 for topic "/tf_static"
+[foxglove_bridge-1] [INFO] [1796134590.415537401] [foxglove_bridge]: Advertising new channel 5 for topic "/tf"
+[foxglove_bridge-1] [INFO] [1796134590.415691525] [foxglove_bridge]: Advertising new channel 6 for topic "/lidar_percecao/resultados"
+[foxglove_bridge-1] [INFO] [1796134590.415767466] [foxglove_bridge]: Advertising new channel 7 for topic "/lidar_percecao/perfil"
+[foxglove_bridge-1] [INFO] [1796134590.416206212] [foxglove_bridge]: Advertising new channel 8 for topic "/lidar_percecao/marcadores"
+[foxglove_bridge-1] [INFO] [1796134590.416293973] [foxglove_bridge]: Advertising new channel 9 for topic "/lidar_percecao/grelha"
+[foxglove_bridge-1] [INFO] [1796134590.416298432] [foxglove_bridge]: Advertising new channel 10 for topic "/left_laser/laserscan"
+[foxglove_bridge-1] [INFO] [1796134590.416356235] [foxglove_bridge]: Advertising new channel 11 for topic "/events/write_split"
+[foxglove_bridge-1] [INFO] [1796134590.917249960] [foxglove_bridge]: Advertising new channel 12 for topic "/events/read_split"
+[foxglove_bridge-1] [INFO] [1796134601.451532506] [foxglove_bridge]: Removing channel 12 for topic "/events/read_split" (rosbag2_interfaces/msg/ReadSplitEvent)
+[foxglove_bridge-1] [2026-12-01T14:16:42Z INFO  foxglove::websocket::server] Registered client 127.0.0.1:55442
+[foxglove_bridge-1] [2026-12-01T14:16:42Z ERROR foxglove::websocket::connected_client::poller] Error receiving from client 127.0.0.1:55442: WebSocket protocol error: Connection reset without closing handshake
+[foxglove_bridge-1] [2026-12-01T14:16:42Z INFO  foxglove::websocket::connected_client::poller] Connection closed by client 127.0.0.1:55442
+[foxglove_bridge-1] [2026-12-01T14:16:42Z INFO  foxglove::websocket::server] Unregistered client 127.0.0.1:55442
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [foxglove_bridge-1]: sending signal 'SIGINT' to process[foxglove_bridge-1]
+[foxglove_bridge-1] [INFO] [1796134602.969405201] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-1] [INFO] [1796134602.969992424] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-1] [INFO] [1796134602.970464123] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-1] [2026-12-01T14:16:43Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-1] [2026-12-01T14:16:43Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-1] [INFO] [1796134603.453190105] [foxglove_bridge]: Shutdown complete
+[INFO] [foxglove_bridge-1]: process has finished cleanly [pid 105]

@@ -1,0 +1,11 @@
+int32 id
+float64 x_m
+float64 y_m
+float64 comprimento_m
+float64 largura_m
+float64 distancia_m
+bool velocidade_valida
+float64 velocidade_relativa_m_s
+geometry_msgs/Point[] trajetoria
+float64 orientacao_rad
+string estado

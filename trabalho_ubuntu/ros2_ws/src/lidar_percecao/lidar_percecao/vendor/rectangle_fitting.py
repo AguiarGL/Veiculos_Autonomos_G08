@@ -1,0 +1,162 @@
+"""Adaptado de PythonRobotics, Atsushi Sakai, MIT. Ver THIRD_PARTY.md."""
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+from enum import Enum
+
+def rot_mat_2d(angle):
+    c, s = np.cos(angle), np.sin(angle)
+    return np.array([[c,-s],[s,c]])
+
+class LShapeFitting:
+    """
+    LShapeFitting class. You can use this class by initializing the class and
+    changing the parameters, and then calling the fitting method.
+
+    """
+
+    class Criteria(Enum):
+        AREA = 1
+        CLOSENESS = 2
+        VARIANCE = 3
+
+    def __init__(self):
+        """
+        Default parameter settings
+        """
+        self.criteria = self.Criteria.VARIANCE
+        self.min_dist_of_closeness_criteria = 0.01
+        self.d_theta_deg_for_search = 1.0
+        self.R0 = 3.0
+        self.Rd = 0.001
+
+    def fitting(self, ox, oy):
+        """
+        Fitting L-shape model to object points
+
+        Parameters
+        ----------
+        ox : x positions of range points from an object
+        oy : y positions of range points from an object
+
+        Returns
+        -------
+        rects: Fitting rectangles
+        id_sets: id sets of each cluster
+
+        """
+        id_sets = self._adoptive_range_segmentation(ox, oy)
+        rects = []
+        for ids in id_sets:
+            cx = [ox[i] for i in range(len(ox)) if i in ids]
+            cy = [oy[i] for i in range(len(oy)) if i in ids]
+            rects.append(self._rectangle_search(cx, cy))
+        return (rects, id_sets)
+
+    @staticmethod
+    def _calc_area_criterion(c1, c2):
+        c1_max, c1_min, c2_max, c2_min = LShapeFitting._find_min_max(c1, c2)
+        alpha = -(c1_max - c1_min) * (c2_max - c2_min)
+        return alpha
+
+    def _calc_closeness_criterion(self, c1, c2):
+        c1_max, c1_min, c2_max, c2_min = LShapeFitting._find_min_max(c1, c2)
+        d1 = np.minimum(c1_max - c1, c1 - c1_min)
+        d2 = np.minimum(c2_max - c2, c2 - c2_min)
+        d = np.maximum(np.minimum(d1, d2), self.min_dist_of_closeness_criteria)
+        beta = (1.0 / d).sum()
+        return beta
+
+    @staticmethod
+    def _calc_variance_criterion(c1, c2):
+        c1_max, c1_min, c2_max, c2_min = LShapeFitting._find_min_max(c1, c2)
+        d1 = np.minimum(c1_max - c1, c1 - c1_min)
+        d2 = np.minimum(c2_max - c2, c2 - c2_min)
+        e1 = d1[d1 < d2]
+        e2 = d2[d1 >= d2]
+        v1 = -np.var(e1) if len(e1) > 0 else 0.0
+        v2 = -np.var(e2) if len(e2) > 0 else 0.0
+        gamma = v1 + v2
+        return gamma
+
+    @staticmethod
+    def _find_min_max(c1, c2):
+        c1_max = max(c1)
+        c2_max = max(c2)
+        c1_min = min(c1)
+        c2_min = min(c2)
+        return (c1_max, c1_min, c2_max, c2_min)
+
+    def _rectangle_search(self, x, y):
+        xy = np.array([x, y]).T
+        d_theta = np.deg2rad(self.d_theta_deg_for_search)
+        min_cost = (-float('inf'), None)
+        for theta in np.arange(0.0, np.pi / 2.0 - d_theta, d_theta):
+            c = xy @ rot_mat_2d(theta)
+            c1 = c[:, 0]
+            c2 = c[:, 1]
+            cost = 0.0
+            if self.criteria == self.Criteria.AREA:
+                cost = self._calc_area_criterion(c1, c2)
+            elif self.criteria == self.Criteria.CLOSENESS:
+                cost = self._calc_closeness_criterion(c1, c2)
+            elif self.criteria == self.Criteria.VARIANCE:
+                cost = self._calc_variance_criterion(c1, c2)
+            if min_cost[0] < cost:
+                min_cost = (cost, theta)
+        sin_s = np.sin(min_cost[1])
+        cos_s = np.cos(min_cost[1])
+        c1_s = xy @ np.array([cos_s, sin_s]).T
+        c2_s = xy @ np.array([-sin_s, cos_s]).T
+        rect = RectangleData()
+        rect.a[0] = cos_s
+        rect.b[0] = sin_s
+        rect.c[0] = min(c1_s)
+        rect.a[1] = -sin_s
+        rect.b[1] = cos_s
+        rect.c[1] = min(c2_s)
+        rect.a[2] = cos_s
+        rect.b[2] = sin_s
+        rect.c[2] = max(c1_s)
+        rect.a[3] = -sin_s
+        rect.b[3] = cos_s
+        rect.c[3] = max(c2_s)
+        return rect
+
+    def _adoptive_range_segmentation(self, ox, oy):
+        if len(ox) == 0:
+            return []
+        x, y = np.asarray(ox), np.asarray(oy)
+        raio = self.R0 + self.Rd * np.hypot(x, y)
+        dist = np.hypot(x[:, None] - x, y[:, None] - y)
+        adjacencia = csr_matrix(dist <= raio[:, None])
+        # A união dos conjuntos sobrepostos equivale às componentes
+        # conexas do grafo, pois cada vizinhança inclui o seu próprio ponto.
+        _, rotulos = connected_components(adjacencia, directed=False)
+        grupos = {}
+        for i, rotulo in enumerate(rotulos):
+            grupos.setdefault(rotulo, set()).add(i)
+        return list(grupos.values())
+
+
+class RectangleData:
+
+    def __init__(self):
+        self.a = [None] * 4
+        self.b = [None] * 4
+        self.c = [None] * 4
+        self.rect_c_x = [None] * 5
+        self.rect_c_y = [None] * 5
+
+    def calc_rect_contour(self):
+        self.rect_c_x[0], self.rect_c_y[0] = self.calc_cross_point(self.a[0:2], self.b[0:2], self.c[0:2])
+        self.rect_c_x[1], self.rect_c_y[1] = self.calc_cross_point(self.a[1:3], self.b[1:3], self.c[1:3])
+        self.rect_c_x[2], self.rect_c_y[2] = self.calc_cross_point(self.a[2:4], self.b[2:4], self.c[2:4])
+        self.rect_c_x[3], self.rect_c_y[3] = self.calc_cross_point([self.a[3], self.a[0]], [self.b[3], self.b[0]], [self.c[3], self.c[0]])
+        self.rect_c_x[4], self.rect_c_y[4] = (self.rect_c_x[0], self.rect_c_y[0])
+
+    @staticmethod
+    def calc_cross_point(a, b, c):
+        x = (b[0] * -c[1] - b[1] * -c[0]) / (a[0] * b[1] - a[1] * b[0])
+        y = (a[1] * -c[0] - a[0] * -c[1]) / (a[0] * b[1] - a[1] * b[0])
+        return (x, y)

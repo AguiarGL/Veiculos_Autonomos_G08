@@ -1,0 +1,31 @@
+# Ambiente local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporários
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+**/ros2_ws/build/
+**/ros2_ws/install/
+**/ros2_ws/log/
+*.aux
+*.bbl
+*.blg
+*.synctex.gz
+
+# Gravações e novas exportações locais
+*.mcap
+*.db3
+*.bag
+!/trabalho_ubuntu/resultados/**/bag_processado/*.mcap
+/aquisicao/data/
+/trabalho_ubuntu/resultados/novo_*
+/trabalho_windows/Projeto_LiDAR_ROS2/dados_recortados/

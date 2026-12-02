@@ -1,0 +1,16 @@
+
+Files:             bag_processado_0.mcap
+Bag size:          6.2 MiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          5.129284376s
+Start:             Dec  1 2026 14:13:38.060448878 (1796134418.060448878)
+End:               Dec  1 2026 14:13:43.189733254 (1796134423.189733254)
+Messages:          249
+Topic information: Topic: /lidar_percecao/grelha | Type: nav_msgs/msg/OccupancyGrid | Count: 62 | Serialization Format: cdr
+                   Topic: /lidar_percecao/marcadores | Type: visualization_msgs/msg/MarkerArray | Count: 62 | Serialization Format: cdr
+                   Topic: /lidar_percecao/perfil | Type: sensor_msgs/msg/LaserScan | Count: 62 | Serialization Format: cdr
+                   Topic: /lidar_percecao/resultados | Type: lidar_interfaces/msg/Resultado | Count: 62 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+Service:           0
+Service information: 

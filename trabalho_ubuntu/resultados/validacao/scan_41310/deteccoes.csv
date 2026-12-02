@@ -1,0 +1,2 @@
+timestamp_ns,bag_timestamp_ns,tempo_s,varrimento,varrimento_global,pontos_antes,pontos_depois,muros,edificios,carros,outros,pontos_sem_classe,processamento_ms
+1796049638267639712,1796049638268026220,0.0,1,41310,456,456,1,0,2,5,24,25.255982000089716

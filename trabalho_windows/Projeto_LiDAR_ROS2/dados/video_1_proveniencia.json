@@ -1,0 +1,10 @@
+{
+  "origem": "C:\\Users\\Utilizador\\Desktop\\Veiculos Autonomos\\Projeto\\Dados\\lidar_esquerdo\\data\\lidar_esquerdo_20261130_142649",
+  "inicio_ns": 1796049584710000000,
+  "fim_exclusivo_ns": 1796049604710000000,
+  "scans": 997,
+  "primeiro_scan_ns": 1796049584727418963,
+  "ultimo_scan_ns": 1796049604703280826,
+  "sha256_payloads_laserscan": "ab6d6eb7e50d6bf977dee4f30c29f774d1d9f4b182206a4973def4a00b4e530e",
+  "tf_static_mensagens": 1
+}

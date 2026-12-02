@@ -1,0 +1,30 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: base_link
+    Background Color: 245; 245; 245
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grelha
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 50
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Percecao
+      Enabled: true
+      Marker Topic:
+        Value: /lidar_percecao/marcadores
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 14
+      Target Frame: base_link
+      X: 0
+      Y: 0

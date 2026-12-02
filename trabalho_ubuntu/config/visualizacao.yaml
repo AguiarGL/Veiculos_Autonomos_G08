@@ -1,0 +1,4 @@
+lidar_visualizacao:
+  ros__parameters:
+    resultado_topic: /lidar_percecao/resultados
+    marcadores_topic: /lidar_percecao/marcadores

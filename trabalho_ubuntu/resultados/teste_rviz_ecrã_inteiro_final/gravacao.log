@@ -1,0 +1,18 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796134417.714612814] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796134417.714625201] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796134417.717195235] [rosbag2_recorder]: Starting recording to '/resultados/teste_rviz_ecrã_inteiro_final/bag_processado'
+[INFO] [1796134417.718271138] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796134417.718293087] [rosbag2_recorder]: Recording...
+[INFO] [1796134417.718316476] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796134417.868395443] [rosbag2_recorder]: Subscribed to topic '/lidar_percecao/marcadores'
+[INFO] [1796134417.980263205] [rosbag2_recorder]: Subscribed to topic '/lidar_percecao/resultados'
+[INFO] [1796134417.981275239] [rosbag2_recorder]: Subscribed to topic '/lidar_percecao/perfil'
+[INFO] [1796134417.982469988] [rosbag2_recorder]: Subscribed to topic '/lidar_percecao/grelha'
+[INFO] [1796134417.984285074] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796134417.984304808] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796134417.984308872] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796134425.203205642] [rosbag2_recorder]: Pausing recording.
+[INFO] [1796134425.203291996] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796134425.206035667] [rosbag2_recorder]: Recording stopped
+[INFO] [1796134425.206517797] [rosbag2_recorder]: Event publisher thread: Exited

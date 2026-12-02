@@ -1,0 +1,5 @@
+lidar_percecao:
+  ros__parameters:
+    scan_topic: /left_laser/laserscan
+    resultado_topic: /lidar_percecao/resultados
+    limiar_m: 0.18

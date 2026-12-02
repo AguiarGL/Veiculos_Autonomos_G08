@@ -1,0 +1,24 @@
+{
+  "timestamp_ns": 1796049956620463982,
+  "utc": "2026-11-30T14:45:56.620+00:00",
+  "intervalo": "video_2",
+  "varrimento_no_intervalo": 711,
+  "pontos_antes": 366,
+  "pontos_depois": 312,
+  "pontos_removidos": 54,
+  "limiar_vizinhanca_m": 0.2,
+  "sem_filtro": {
+    "muros": 4,
+    "edificios": 0,
+    "carros": 1,
+    "outros": 8
+  },
+  "com_filtro": {
+    "muros": 2,
+    "edificios": 0,
+    "carros": 1,
+    "outros": 9
+  },
+  "metodo": "Filtro de filtragem.m; conserva pontos com pelo menos um vizinho angular consecutivo a até 0,20 m. Limites de distância iguais em ambos os painéis.",
+  "nota": "Classificações geométricas de possíveis objetos, sem validação manual. Transformação de referenciais.py preservada. O filtro não foi aplicado aos vídeos anteriores."
+}

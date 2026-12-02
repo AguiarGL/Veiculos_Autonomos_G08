@@ -1,0 +1,8 @@
+percecao-1  | [INFO] [launch]: All log files can be found below /tmp/.ros/log/2026-12-01-14-03-18-143058-goncalo-aguiar-ASUS-TUF-Gaming-F15-FX507VI-FX507VI-1
+percecao-1  | [INFO] [launch]: Default logging verbosity is set to INFO
+percecao-1  | [INFO] [percecao-1]: process started with pid [24]
+percecao-1  | [percecao-1] [INFO] [1796133798.703548638] [lidar_percecao]: Perceção ativa: right_laser → base_link, passo 1
+percecao-1  | [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+percecao-1  | [INFO] [percecao-1]: sending signal 'SIGINT' to process[percecao-1]
+percecao-1  | [percecao-1] Recebidos=50 processados=50 ignorados=0 rejeitados=0
+percecao-1  | [INFO] [percecao-1]: process has finished cleanly [pid 24]
